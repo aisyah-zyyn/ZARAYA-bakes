@@ -128,7 +128,7 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label for="inputBrand" class="block text-[11px] font-semibold text-[#5a2f3d] mb-1">@IG Toko Dessert</label>
-              <input id="inputBrand" type="text" maxlength="30" value="@sweetbite.bakery"
+              <input id="inputBrand" type="text" maxlength="30" value="@zaraya.bakes"
                 class="w-full px-3 py-2 text-xs bg-[#fff8fa] border border-rose-100 rounded-xl focus:outline-none focus:ring-2 focus:ring-rose-300">
             </div>
             <div>
@@ -309,7 +309,7 @@
 
       var activeItem = items[0];
       var styling = {
-        brand: '@sweetbite.bakery',
+        brand: '@zaraya.bakes',
         subtitle: 'SWEET REVIEW',
         theme: 'vanilla',
         ratio: 'feed',
@@ -642,28 +642,18 @@
         ctx.stroke();
         ctx.restore();
 
-        var ax = padX + innerPad + 34;
+        var textX = padX + innerPad;
         var ay = footerY + 54;
-        var initial = (activeItem.name || 'A').replace(/^@/, '').charAt(0).toUpperCase();
-        ctx.save();
-        ctx.fillStyle = t.accent;
-        ctx.beginPath(); ctx.arc(ax, ay, 34, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = '#FFFFFF';
-        ctx.font = '700 28px Inter, sans-serif';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText(initial, ax, ay + 2);
-        ctx.restore();
-
+        
         ctx.save();
         ctx.textAlign = 'left';
         ctx.textBaseline = 'middle';
         ctx.fillStyle = t.textPrimary;
         ctx.font = '700 28px Inter, sans-serif';
-        ctx.fillText(activeItem.name, ax + 54, ay - 14);
+        ctx.fillText(activeItem.name, textX, ay - 14);
         ctx.fillStyle = t.textSecondary;
         ctx.font = '500 22px Inter, sans-serif';
-        ctx.fillText(activeItem.menu, ax + 54, ay + 18, cardW - innerPad * 2 - 220);
+        ctx.fillText(activeItem.menu, textX, ay + 18, cardW - innerPad * 2 - 160);
         if (styling.showDate) {
           ctx.textAlign = 'right';
           ctx.fillText(activeItem.date, padX + cardW - innerPad, ay);
@@ -676,7 +666,7 @@
         ctx.font = '600 26px Inter, sans-serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
-        ctx.fillText(styling.brand || '@sweetbite.bakery', dim.w / 2, bottomY);
+        ctx.fillText(styling.brand || '@zaraya.bakes', dim.w / 2, bottomY);
         ctx.restore();
       }
 
