@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZARAYA bakes Studio — Private</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: #faf6f3;
+    }
+    .canvas-shadow {
+      box-shadow: 0 24px 56px -16px rgba(92, 38, 54, 0.22), 0 6px 16px rgba(92, 38, 54, 0.06);
+    }
+    .tab-active {
+      background-color: #4a1f2d;
+      color: #ffffff;
+    }
+    .toast-enter {
+      animation: toastIn 0.25s ease-out forwards;
+    }
+    @keyframes toastIn {
+      from { opacity: 0; transform: translate(-50%, 16px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
+  </style>
+</head>
+<body class="text-[#361b24] min-h-screen flex flex-col">
+
+  <!-- Private Seller Header -->
+  <header class="sticky top-0 z-30 bg-white/85 backdrop-blur-md border-b border-rose-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-[#4a1f2d] flex items-center justify-center text-amber-200 shadow-sm shrink-0">
+          <i data-lucide="shield-check" class="w-5 h-5"></i>
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-sm sm:text-base font-bold tracking-tight truncate">ZARAYA bakes Studio</h1>
+        </div>
+      </div>
+
+      <nav class="flex items-center gap-1 bg-rose-50 p-1 rounded-xl shrink-0" aria-label="Menu Penjual">
+        <button id="navHistory" type="button" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition tab-active flex items-center gap-1.5">
+          <i data-lucide="inbox" class="w-3.5 h-3.5"></i>
+          <span>Testimoni</span>
+        </button>
+        <button id="navStudio" type="button" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-[#6e3b4a] hover:text-[#361b24] transition flex items-center gap-1.5">
+          <i data-lucide="palette" class="w-3.5 h-3.5"></i>
+          <span>Kartu IG</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- VIEW 1: DAFTAR TESTIMONI (Read-Only) -->
+    <section id="viewHistory" class="space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-xl font-bold tracking-tight text-[#3b1c26]">Daftar Testimoni Masuk</h2>
+          <p class="text-xs sm:text-sm text-[#7e5461]">Isi ulasan pembeli bersifat <strong>read-only</strong> (tidak bisa diedit) agar keaslian testimoni tetap terjaga.</p>
+        </div>
+        <button id="btnToggleImport" type="button" class="px-4 py-2 rounded-xl bg-white border border-rose-200 hover:bg-rose-50 text-[#4a1f2d] text-xs font-semibold transition flex items-center gap-1.5 self-start sm:self-auto">
+          <i data-lucide="file-spreadsheet" class="w-4 h-4 text-rose-500"></i>
+          Import dari Google Sheets / CSV
+        </button>
+      </div>
+
+      <!-- Optional Import Box (Paste CSV/TSV rows copied from Google Sheets) -->
+      <div id="importPanel" class="hidden bg-white rounded-3xl border border-rose-100 shadow-sm p-5 space-y-3">
+        <div>
+          <h3 class="text-sm font-bold text-[#3b1c26]">Tempel Baris dari Google Sheets</h3>
+          <p class="text-xs text-[#7e5461]">Blok &amp; copy baris data di Google Sheets dengan urutan kolom: <code>Tanggal | Nama | Menu | Rating | Tag | Pesan</code>, lalu tempel di bawah ini.</p>
+        </div>
+        <textarea id="inputImportRows" rows="3" placeholder="2026-12-17	@sari.makan	Tiramisu Box	5	Lumer di Mulut	Tiramisu-nya creamy banget, kopinya berasa!"
+          class="w-full px-3.5 py-2.5 text-xs font-mono bg-[#fff8fa] border border-rose-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-rose-300"></textarea>
+        <div class="flex justify-end gap-2">
+          <button id="btnCancelImport" type="button" class="px-4 py-2 rounded-xl text-xs font-semibold text-stone-600 bg-stone-100 hover:bg-stone-200 transition">Batal</button>
+          <button id="btnDoImport" type="button" class="px-4 py-2 rounded-xl text-xs font-semibold text-white bg-[#4a1f2d] hover:bg-[#5e293a] transition">Muat ke Daftar</button>
+        </div>
+      </div>
+
+      <div id="historyList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- VIEW 2: STUDIO KARTU IG (Styling Only, Content Read-Only) -->
+    <section id="viewStudio" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+
+      <!-- Left: Read-Only Content + Styling Options -->
+      <div class="lg:col-span-5 space-y-5">
+        <!-- Read-only feedback box -->
+        <div class="bg-white rounded-3xl border border-rose-100 shadow-sm p-5 sm:p-6 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-rose-600 bg-rose-50 px-2.5 py-1 rounded-full">
+              <i data-lucide="lock" class="w-3 h-3"></i>
+              Konten Asli Pembeli (Read-Only)
+            </span>
+            <button id="btnBackHistory" type="button" class="text-xs font-semibold text-rose-600 hover:underline flex items-center gap-1">
+              <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> Ganti
+            </button>
+          </div>
+          <div class="bg-[#fff8fa] border border-rose-100 rounded-2xl p-4 space-y-2">
+            <div class="flex items-center justify-between text-xs">
+              <span id="roName" class="font-bold text-[#3b1c26]">@nadiaptr</span>
+              <span id="roStars" class="text-amber-400 tracking-wider">★★★★★</span>
+            </div>
+            <div id="roMenu" class="text-[11px] font-semibold text-rose-600">Burnt Cheesecake</div>
+            <p id="roMessage" class="text-xs sm:text-sm text-[#5a2f3d] leading-relaxed">“Creamy banget dan bagian tengahnya lumer pas disendok!”</p>
+            <div class="flex items-center justify-between text-[10px] text-[#946c78] pt-1">
+              <span id="roTag">Tag: Lumer di Mulut</span>
+              <span id="roDate">17 Des 2026</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Styling Settings (Editable by Seller) -->
+        <div class="bg-white rounded-3xl border border-rose-100 shadow-sm p-5 sm:p-6 space-y-4">
+          <h3 class="text-sm font-bold text-[#3b1c26]">Pengaturan Tampilan Kartu</h3>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="inputBrand" class="block text-[11px] font-semibold text-[#5a2f3d] mb-1">@IG Toko Dessert</label>
+              <input id="inputBrand" type="text" maxlength="30" value="@sweetbite.bakery"
+                class="w-full px-3 py-2 text-xs bg-[#fff8fa] border border-rose-100 rounded-xl focus:outline-none focus:ring-2 focus:ring-rose-300">
+            </div>
+            <div>
+              <label for="inputSubtitle" class="block text-[11px] font-semibold text-[#5a2f3d] mb-1">Label Atas Kartu</label>
+              <input id="inputSubtitle" type="text" maxlength="28" value="SWEET REVIEW"
+                class="w-full px-3 py-2 text-xs bg-[#fff8fa] border border-rose-100 rounded-xl focus:outline-none focus:ring-2 focus:ring-rose-300">
+            </div>
+          </div>
+
+          <!-- Optional dessert photo -->
+          <div>
+            <label class="block text-[11px] font-semibold text-[#5a2f3d] mb-1">Foto Dessert Pendukung (Opsional)</label>
+            <div class="flex items-center gap-2">
+              <label for="studioPhotoInput" class="flex-1 cursor-pointer bg-[#fff8fa] hover:bg-rose-50 border border-dashed border-rose-200 rounded-xl px-3 py-2.5 flex items-center gap-2 transition">
+                <i data-lucide="image-plus" class="w-4 h-4 text-rose-500 shrink-0"></i>
+                <span id="studioPhotoLabel" class="text-[11px] font-medium text-[#5a2f3d] truncate">Pilih foto produk dari galeri</span>
+              </label>
+              <input id="studioPhotoInput" type="file" accept="image/*" class="hidden">
+              <button id="btnStudioRemovePhoto" type="button" class="hidden px-2.5 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 transition shrink-0" title="Hapus foto">
+                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-4 text-xs text-[#6e3b4a]">
+            <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+              <input id="toggleDate" type="checkbox" checked class="rounded border-rose-300 text-rose-500 focus:ring-rose-400">
+              <span>Tanggal</span>
+            </label>
+            <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+              <input id="toggleStarsOnCard" type="checkbox" checked class="rounded border-rose-300 text-rose-500 focus:ring-rose-400">
+              <span>Bintang</span>
+            </label>
+            <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+              <input id="toggleQuoteMark" type="checkbox" checked class="rounded border-rose-300 text-rose-500 focus:ring-rose-400">
+              <span>Tanda kutip</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Live Canvas Preview & Download -->
+      <div class="lg:col-span-7">
+        <div class="bg-white rounded-3xl border border-rose-100 shadow-sm p-5 sm:p-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-rose-100">
+            <div>
+              <h2 class="text-base font-bold tracking-tight flex items-center gap-2 text-[#3b1c26]">
+                <span>Preview Kartu IG</span>
+                <span id="ratioBadge" class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-rose-50 text-rose-700">1080 × 1440</span>
+              </h2>
+              <p class="text-xs text-[#7e5461] mt-0.5">Feed 3:4 terbaru Instagram (1080×1440), Story 9:16, atau Square 1:1.</p>
+            </div>
+
+            <div class="inline-flex items-center bg-rose-50 p-1 rounded-xl gap-1 self-start sm:self-auto" role="group" aria-label="Pilih rasio Instagram">
+              <button type="button" data-ratio="story" class="ratio-btn px-2.5 py-1.5 rounded-lg text-xs font-medium text-[#6e3b4a] hover:text-[#361b24] transition">Story 9:16</button>
+              <button type="button" data-ratio="feed" class="ratio-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-[#361b24] shadow-sm transition">Feed 3:4</button>
+              <button type="button" data-ratio="square" class="ratio-btn px-2.5 py-1.5 rounded-lg text-xs font-medium text-[#6e3b4a] hover:text-[#361b24] transition">Square 1:1</button>
+            </div>
+          </div>
+
+          <!-- 5 Dessert Themes -->
+          <div class="py-4 flex flex-wrap items-center justify-between gap-3">
+            <span class="text-xs font-semibold text-[#5a2f3d]">Tema Dessert:</span>
+            <div class="flex flex-wrap items-center gap-2" id="themeContainer">
+              <button type="button" data-theme="vanilla" class="theme-btn px-3 py-1.5 rounded-xl text-xs font-semibold border-2 border-[#4a1f2d] bg-[#FDF8F1] text-[#3E2723] flex items-center gap-1.5 transition">
+                <span class="w-3 h-3 rounded-full bg-[#C68B59]"></span> Vanilla Cream
+              </button>
+              <button type="button" data-theme="strawberry" class="theme-btn px-3 py-1.5 rounded-xl text-xs font-semibold border-2 border-transparent bg-[#FFF0F5] text-[#5C1D35] flex items-center gap-1.5 transition">
+                <span class="w-3 h-3 rounded-full bg-[#E14B7B]"></span> Strawberry Milk
+              </button>
+              <button type="button" data-theme="chocolate" class="theme-btn px-3 py-1.5 rounded-xl text-xs font-semibold border-2 border-transparent bg-[#2B1914] text-[#FFF3E6] flex items-center gap-1.5 transition">
+                <span class="w-3 h-3 rounded-full bg-[#E6B17E]"></span> Dark Chocolate
+              </button>
+              <button type="button" data-theme="pistachio" class="theme-btn px-3 py-1.5 rounded-xl text-xs font-semibold border-2 border-transparent bg-[#EEF4EC] text-[#223326] flex items-center gap-1.5 transition">
+                <span class="w-3 h-3 rounded-full bg-[#6B906E]"></span> Pistachio
+              </button>
+              <button type="button" data-theme="caramel" class="theme-btn px-3 py-1.5 rounded-xl text-xs font-semibold border-2 border-transparent bg-gradient-to-r from-[#FFEDE2] to-[#FFF6E5] text-[#5A2D12] flex items-center gap-1.5 transition">
+                <span class="w-3 h-3 rounded-full bg-[#D97736]"></span> Caramel Peach
+              </button>
+            </div>
+          </div>
+
+          <div class="bg-[#faf3f0] rounded-2xl p-4 sm:p-8 flex items-center justify-center border border-dashed border-rose-200 min-h-[380px]">
+            <canvas id="cardCanvas" width="1080" height="1440" class="max-w-full h-auto rounded-xl canvas-shadow transition-all duration-200" style="max-height: 540px;"></canvas>
+          </div>
+
+          <div class="mt-5 flex flex-col sm:flex-row gap-3">
+            <button id="btnDownloadPng" type="button"
+              class="flex-1 bg-gradient-to-r from-rose-500 to-pink-500 hover:from-rose-600 hover:to-pink-600 text-white font-semibold text-sm py-3 px-4 rounded-xl transition flex items-center justify-center gap-2 shadow-sm">
+              <i data-lucide="download" class="w-4 h-4"></i>
+              <span>Download PNG (Jernih)</span>
+            </button>
+            <button id="btnDownloadJpg" type="button"
+              class="flex-1 bg-white hover:bg-rose-50 text-[#3b1c26] border border-rose-200 font-semibold text-sm py-3 px-4 rounded-xl transition flex items-center justify-center gap-2 shadow-sm">
+              <i data-lucide="image" class="w-4 h-4"></i>
+              <span>Download JPG (Ringan)</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-[#3b1c26] text-white text-xs sm:text-sm font-medium shadow-lg flex items-center gap-2 whitespace-nowrap">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-rose-300 shrink-0"></i>
+    <span id="toastText">Berhasil!</span>
+  </div>
+
+  <script>
+    (function() {
+      var THEMES = {
+        vanilla: {
+          bg1: '#FDF8F1', bg2: '#F5E8D7', cardBg: '#FFFFFF',
+          cardBorder: 'rgba(198, 139, 89, 0.18)', accent: '#C68B59',
+          accentSoft: 'rgba(198, 139, 89, 0.14)', textPrimary: '#3A251B',
+          textSecondary: '#7B6051', starActive: '#E5A132', starInactive: '#EFE4D7',
+          decorA: 'rgba(217, 175, 130, 0.18)', decorB: 'rgba(244, 211, 181, 0.28)',
+          divider: 'rgba(198, 139, 89, 0.18)'
+        },
+        strawberry: {
+          bg1: '#FFF0F5', bg2: '#FCE1EB', cardBg: 'rgba(255, 255, 255, 0.96)',
+          cardBorder: 'rgba(225, 75, 123, 0.16)', accent: '#E14B7B',
+          accentSoft: 'rgba(225, 75, 123, 0.13)', textPrimary: '#4A182A',
+          textSecondary: '#8A5165', starActive: '#F5A623', starInactive: '#F5D4DF',
+          decorA: 'rgba(244, 143, 177, 0.22)', decorB: 'rgba(255, 204, 188, 0.22)',
+          divider: 'rgba(225, 75, 123, 0.15)'
+        },
+        chocolate: {
+          bg1: '#21130F', bg2: '#3B231B', cardBg: 'rgba(255, 243, 230, 0.08)',
+          cardBorder: 'rgba(230, 177, 126, 0.22)', accent: '#E6B17E',
+          accentSoft: 'rgba(230, 177, 126, 0.20)', textPrimary: '#FFF5EB',
+          textSecondary: '#D8C0AC', starActive: '#FBC157', starInactive: 'rgba(255,243,230,0.18)',
+          decorA: 'rgba(230, 177, 126, 0.20)', decorB: 'rgba(161, 98, 63, 0.22)',
+          divider: 'rgba(230, 177, 126, 0.18)'
+        },
+        pistachio: {
+          bg1: '#EEF4EC', bg2: '#DCE8D8', cardBg: '#FFFFFF',
+          cardBorder: 'rgba(107, 144, 110, 0.18)', accent: '#5B845E',
+          accentSoft: 'rgba(107, 144, 110, 0.15)', textPrimary: '#1F3122',
+          textSecondary: '#586E5C', starActive: '#E2A336', starInactive: '#DCE5D9',
+          decorA: 'rgba(107, 144, 110, 0.15)', decorB: 'rgba(218, 229, 193, 0.35)',
+          divider: 'rgba(107, 144, 110, 0.16)'
+        },
+        caramel: {
+          bg1: '#FFEDE2', bg2: '#FFF6E5', cardBg: 'rgba(255, 255, 255, 0.94)',
+          cardBorder: 'rgba(217, 119, 54, 0.16)', accent: '#D97736',
+          accentSoft: 'rgba(217, 119, 54, 0.13)', textPrimary: '#47210E',
+          textSecondary: '#8C5C40', starActive: '#F59E0B', starInactive: '#F6E0D0',
+          decorA: 'rgba(251, 178, 132, 0.24)', decorB: 'rgba(253, 224, 168, 0.28)',
+          divider: 'rgba(217, 119, 54, 0.15)'
+        }
+      };
+
+      // Updated Instagram Feed ratio: 3:4 (1080 x 1440)
+      var RATIOS = {
+        story: { w: 1080, h: 1920, label: '1080 × 1920' },
+        feed: { w: 1080, h: 1440, label: '1080 × 1440' },
+        square: { w: 1080, h: 1080, label: '1080 × 1080' }
+      };
+
+      var items = [
+        {
+          id: 'ds-1', name: '@nadiaptr', menu: 'Burnt Cheesecake', rating: 5,
+          tag: 'Lumer di Mulut', date: '17 Des 2026', theme: 'vanilla',
+          message: 'Creamy banget dan bagian tengahnya lumer pas disendok! Manisnya nggak bikin eneg sama sekali, cocok banget buat temen minum teh sore.'
+        },
+        {
+          id: 'ds-2', name: 'Dina Maharani', menu: 'Strawberry Shortcake', rating: 5,
+          tag: 'Tampilan Cantik', date: '16 Des 2026', theme: 'strawberry',
+          message: 'Sponge cake-nya super lembut dan krimnya ringan banget! Stroberinya juga segar. Pas buat kue ulang tahun adek, semua keluarga suka!'
+        },
+        {
+          id: 'ds-3', name: '@raka.sweets', menu: 'Fudgy Brownies Cokelat', rating: 5,
+          tag: 'Wajib Repeat!', date: '15 Des 2026', theme: 'chocolate',
+          message: 'Shiny crust-nya cakep banget, chewy di dalam dan dark choco-nya berasa mewah. Sudah repeat order ke-3 kali buat hampers kantor!'
+        }
+      ];
+
+      var activeItem = items[0];
+      var styling = {
+        brand: '@sweetbite.bakery',
+        subtitle: 'SWEET REVIEW',
+        theme: 'vanilla',
+        ratio: 'feed',
+        showDate: true,
+        showStars: true,
+        showQuote: true,
+        photoImg: null
+      };
+
+      var el = {
+        navHistory: document.getElementById('navHistory'),
+        navStudio: document.getElementById('navStudio'),
+        viewHistory: document.getElementById('viewHistory'),
+        viewStudio: document.getElementById('viewStudio'),
+        btnToggleImport: document.getElementById('btnToggleImport'),
+        importPanel: document.getElementById('importPanel'),
+        inputImportRows: document.getElementById('inputImportRows'),
+        btnCancelImport: document.getElementById('btnCancelImport'),
+        btnDoImport: document.getElementById('btnDoImport'),
+        historyList: document.getElementById('historyList'),
+        btnBackHistory: document.getElementById('btnBackHistory'),
+        roName: document.getElementById('roName'),
+        roStars: document.getElementById('roStars'),
+        roMenu: document.getElementById('roMenu'),
+        roMessage: document.getElementById('roMessage'),
+        roTag: document.getElementById('roTag'),
+        roDate: document.getElementById('roDate'),
+        inputBrand: document.getElementById('inputBrand'),
+        inputSubtitle: document.getElementById('inputSubtitle'),
+        studioPhotoInput: document.getElementById('studioPhotoInput'),
+        studioPhotoLabel: document.getElementById('studioPhotoLabel'),
+        btnStudioRemovePhoto: document.getElementById('btnStudioRemovePhoto'),
+        toggleDate: document.getElementById('toggleDate'),
+        toggleStarsOnCard: document.getElementById('toggleStarsOnCard'),
+        toggleQuoteMark: document.getElementById('toggleQuoteMark'),
+        ratioBadge: document.getElementById('ratioBadge'),
+        canvas: document.getElementById('cardCanvas'),
+        btnDownloadPng: document.getElementById('btnDownloadPng'),
+        btnDownloadJpg: document.getElementById('btnDownloadJpg'),
+        toast: document.getElementById('toast'),
+        toastText: document.getElementById('toastText')
+      };
+
+      var toastTimer = null;
+      function showToast(msg) {
+        el.toastText.textContent = msg;
+        el.toast.classList.remove('hidden', 'toast-enter');
+        void el.toast.offsetWidth;
+        el.toast.classList.add('toast-enter');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function() { el.toast.classList.add('hidden'); }, 2800);
+      }
+
+      function escapeHtml(s) {
+        return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+      }
+
+      function switchTab(tab) {
+        if (tab === 'history') {
+          el.viewHistory.classList.remove('hidden');
+          el.viewStudio.classList.add('hidden');
+          el.navHistory.classList.add('tab-active');
+          el.navHistory.classList.remove('text-[#6e3b4a]');
+          el.navStudio.classList.remove('tab-active');
+          el.navStudio.classList.add('text-[#6e3b4a]');
+        } else {
+          el.viewHistory.classList.add('hidden');
+          el.viewStudio.classList.remove('hidden');
+          el.navStudio.classList.add('tab-active');
+          el.navStudio.classList.remove('text-[#6e3b4a]');
+          el.navHistory.classList.remove('tab-active');
+          el.navHistory.classList.add('text-[#6e3b4a]');
+          syncReadOnlyBox();
+          drawCard();
+        }
+      }
+
+      function renderHistory() {
+        el.historyList.innerHTML = items.map(function(item) {
+          var stars = '';
+          for (var i = 1; i <= 5; i++) {
+            stars += '<span class="' + (i <= item.rating ? 'text-amber-400' : 'text-rose-100') + '">★</span>';
+          }
+          return (
+            '<div class="bg-white rounded-3xl border border-rose-100 shadow-sm p-5 flex flex-col justify-between gap-4 hover:border-rose-300 transition">' +
+              '<div class="space-y-2">' +
+                '<div class="text-sm leading-none tracking-wider">' + stars + '</div>' +
+                '<div class="text-[11px] font-bold text-rose-600">' + escapeHtml(item.menu) + '</div>' +
+                '<p class="text-xs sm:text-sm text-[#5a2f3d] leading-relaxed">“' + escapeHtml(item.message) + '”</p>' +
+              '</div>' +
+              '<div class="pt-3 border-t border-rose-50 flex items-center justify-between gap-2">' +
+                '<div class="min-w-0">' +
+                  '<div class="text-xs font-bold text-[#3b1c26] truncate">' + escapeHtml(item.name) + '</div>' +
+                  '<div class="text-[11px] text-[#946c78] truncate">' + escapeHtml(item.date) + '</div>' +
+                '</div>' +
+                '<button type="button" data-open="' + escapeHtml(item.id) + '" class="px-3.5 py-1.5 rounded-xl bg-[#4a1f2d] hover:bg-rose-500 text-white text-[11px] font-semibold transition shrink-0">Buat Kartu IG</button>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+
+        el.historyList.querySelectorAll('[data-open]').forEach(function(btn) {
+          btn.addEventListener('click', function() {
+            var found = items.find(function(x) { return x.id === btn.getAttribute('data-open'); });
+            if (!found) return;
+            activeItem = found;
+            if (found.theme && THEMES[found.theme]) {
+              styling.theme = found.theme;
+              updateThemeUI();
+            }
+            switchTab('studio');
+          });
+        });
+      }
+
+      function syncReadOnlyBox() {
+        var stars = '';
+        for (var i = 1; i <= 5; i++) stars += i <= activeItem.rating ? '★' : '☆';
+        el.roName.textContent = activeItem.name;
+        el.roStars.textContent = stars;
+        el.roMenu.textContent = activeItem.menu;
+        el.roMessage.textContent = '“' + activeItem.message + '”';
+        el.roTag.textContent = activeItem.tag ? ('Tag: ' + activeItem.tag) : 'Tanpa tag';
+        el.roDate.textContent = activeItem.date;
+      }
+
+      function updateThemeUI() {
+        document.querySelectorAll('#themeContainer .theme-btn').forEach(function(btn) {
+          if (btn.getAttribute('data-theme') === styling.theme) {
+            btn.classList.add('border-[#4a1f2d]', 'ring-2', 'ring-[#4a1f2d]/20');
+            btn.classList.remove('border-transparent');
+          } else {
+            btn.classList.remove('border-[#4a1f2d]', 'ring-2', 'ring-[#4a1f2d]/20');
+            btn.classList.add('border-transparent');
+          }
+        });
+      }
+
+      function updateRatioUI() {
+        document.querySelectorAll('.ratio-btn').forEach(function(btn) {
+          if (btn.getAttribute('data-ratio') === styling.ratio) {
+            btn.classList.add('bg-white', 'text-[#361b24]', 'shadow-sm', 'font-semibold');
+            btn.classList.remove('text-[#6e3b4a]', 'font-medium');
+          } else {
+            btn.classList.remove('bg-white', 'text-[#361b24]', 'shadow-sm', 'font-semibold');
+            btn.classList.add('text-[#6e3b4a]', 'font-medium');
+          }
+        });
+        el.ratioBadge.textContent = RATIOS[styling.ratio].label;
+      }
+
+      function roundRectPath(ctx, x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.lineTo(x + w - r, y);
+        ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+        ctx.lineTo(x + w, y + h - r);
+        ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+        ctx.lineTo(x + r, y + h);
+        ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+        ctx.lineTo(x, y + r);
+        ctx.quadraticCurveTo(x, y, x + r, y);
+        ctx.closePath();
+      }
+
+      function drawCoverImage(ctx, img, x, y, w, h, r) {
+        ctx.save();
+        roundRectPath(ctx, x, y, w, h, r);
+        ctx.clip();
+        var iw = img.naturalWidth || img.width;
+        var ih = img.naturalHeight || img.height;
+        var ir = iw / ih;
+        var br = w / h;
+        var sx = 0, sy = 0, sw = iw, sh = ih;
+        if (ir > br) { sw = ih * br; sx = (iw - sw) / 2; }
+        else { sh = iw / br; sy = (ih - sh) / 2; }
+        ctx.drawImage(img, sx, sy, sw, sh, x, y, w, h);
+        ctx.restore();
+      }
+
+      function drawStar(ctx, cx, cy, outerR, innerR, color) {
+        var rot = (Math.PI / 2) * 3;
+        var step = Math.PI / 5;
+        ctx.beginPath();
+        ctx.moveTo(cx, cy - outerR);
+        for (var i = 0; i < 5; i++) {
+          ctx.lineTo(cx + Math.cos(rot) * outerR, cy + Math.sin(rot) * outerR);
+          rot += step;
+          ctx.lineTo(cx + Math.cos(rot) * innerR, cy + Math.sin(rot) * innerR);
+          rot += step;
+        }
+        ctx.closePath();
+        ctx.fillStyle = color;
+        ctx.fill();
+      }
+
+      function wrapLines(ctx, text, maxW) {
+        var words = (text || '').split(/\s+/).filter(Boolean);
+        var lines = [];
+        var line = words[0] || '';
+        for (var i = 1; i < words.length; i++) {
+          var test = line + ' ' + words[i];
+          if (ctx.measureText(test).width > maxW) { lines.push(line); line = words[i]; }
+          else line = test;
+        }
+        if (line) lines.push(line);
+        return lines;
+      }
+
+      function drawCard() {
+        var dim = RATIOS[styling.ratio];
+        var t = THEMES[styling.theme];
+        var c = el.canvas;
+        c.width = dim.w;
+        c.height = dim.h;
+        var ctx = c.getContext('2d');
+        var hasPhoto = !!styling.photoImg;
+
+        var g = ctx.createLinearGradient(0, 0, dim.w, dim.h);
+        g.addColorStop(0, t.bg1);
+        g.addColorStop(1, t.bg2);
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, dim.w, dim.h);
+
+        ctx.save();
+        ctx.fillStyle = t.decorA;
+        ctx.beginPath(); ctx.arc(dim.w * 0.12, dim.h * 0.14, dim.w * 0.34, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = t.decorB;
+        ctx.beginPath(); ctx.arc(dim.w * 0.88, dim.h * 0.86, dim.w * 0.36, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+
+        var topY = styling.ratio === 'story' ? 210 : (styling.ratio === 'feed' ? 116 : 76);
+        ctx.save();
+        ctx.fillStyle = t.accent;
+        ctx.font = '700 24px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText((styling.subtitle || 'SWEET REVIEW').toUpperCase().split('').join('\u2009'), dim.w / 2, topY);
+        ctx.restore();
+
+        var padX = 82;
+        var cardW = dim.w - padX * 2;
+        var innerPad = hasPhoto ? 56 : 74;
+        var photoH = hasPhoto ? (styling.ratio === 'story' ? 460 : (styling.ratio === 'feed' ? 390 : 280)) : 0;
+
+        var msgSize = hasPhoto ? (styling.ratio === 'square' ? 32 : 36) : (styling.ratio === 'square' ? 39 : 44);
+        var lh = msgSize * 1.48;
+        ctx.font = '500 ' + msgSize + 'px Inter, sans-serif';
+        var lines = wrapLines(ctx, activeItem.message, cardW - innerPad * 2);
+
+        var contentH = innerPad * 2 + (hasPhoto ? photoH + 38 : 0) + (activeItem.tag ? 64 : 0) + (styling.showStars ? 62 : 0) + (styling.showQuote && !hasPhoto ? 54 : 8) + lines.length * lh + 160;
+        var minH = styling.ratio === 'story' ? 960 : (styling.ratio === 'feed' ? 920 : 720);
+        var maxH = styling.ratio === 'story' ? 1420 : (styling.ratio === 'feed' ? 1120 : 860);
+        var cardH = Math.min(maxH, Math.max(minH, contentH));
+        var cardY = Math.round((dim.h - cardH) / 2) + (styling.ratio === 'story' ? 12 : 10);
+
+        ctx.save();
+        ctx.shadowColor = styling.theme === 'chocolate' ? 'rgba(0,0,0,0.42)' : 'rgba(92,42,58,0.11)';
+        ctx.shadowBlur = 58;
+        ctx.shadowOffsetY = 24;
+        roundRectPath(ctx, padX, cardY, cardW, cardH, 48);
+        ctx.fillStyle = t.cardBg;
+        ctx.fill();
+        ctx.restore();
+
+        ctx.save();
+        roundRectPath(ctx, padX, cardY, cardW, cardH, 48);
+        ctx.strokeStyle = t.cardBorder;
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+        ctx.restore();
+
+        var curY = cardY + innerPad;
+        if (hasPhoto) {
+          drawCoverImage(ctx, styling.photoImg, padX + innerPad, curY, cardW - innerPad * 2, photoH, 30);
+          curY += photoH + 40;
+        }
+
+        if (activeItem.tag) {
+          ctx.save();
+          ctx.font = '700 23px Inter, sans-serif';
+          var pw = ctx.measureText(activeItem.tag).width + 46;
+          roundRectPath(ctx, dim.w / 2 - pw / 2, curY - 11, pw, 46, 23);
+          ctx.fillStyle = t.accentSoft;
+          ctx.fill();
+          ctx.fillStyle = t.accent;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(activeItem.tag, dim.w / 2, curY + 13);
+          ctx.restore();
+          curY += 66;
+        }
+
+        if (styling.showStars) {
+          var gap = 54;
+          var sx = dim.w / 2 - (gap * 4) / 2;
+          for (var s = 1; s <= 5; s++) {
+            drawStar(ctx, sx + (s - 1) * gap, curY + 14, 21, 9.5, s <= activeItem.rating ? t.starActive : t.starInactive);
+          }
+          curY += 56;
+        }
+
+        if (styling.showQuote && !hasPhoto) {
+          ctx.save();
+          ctx.font = 'italic 700 112px "Playfair Display", Georgia, serif';
+          ctx.fillStyle = t.accentSoft;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'top';
+          ctx.fillText('“', dim.w / 2, curY - 28);
+          ctx.restore();
+          curY += 50;
+        }
+
+        var footerY = cardY + cardH - innerPad - 96;
+        var msgStart = curY + Math.max(0, (footerY - curY - 18 - lines.length * lh) / 2);
+        ctx.save();
+        ctx.font = '500 ' + msgSize + 'px Inter, sans-serif';
+        ctx.fillStyle = t.textPrimary;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'top';
+        lines.forEach(function(ln, i) { ctx.fillText(ln, dim.w / 2, msgStart + i * lh); });
+        ctx.restore();
+
+        ctx.save();
+        ctx.strokeStyle = t.divider;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(padX + innerPad, footerY);
+        ctx.lineTo(padX + cardW - innerPad, footerY);
+        ctx.stroke();
+        ctx.restore();
+
+        var ax = padX + innerPad + 34;
+        var ay = footerY + 54;
+        var initial = (activeItem.name || 'A').replace(/^@/, '').charAt(0).toUpperCase();
+        ctx.save();
+        ctx.fillStyle = t.accent;
+        ctx.beginPath(); ctx.arc(ax, ay, 34, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = '700 28px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(initial, ax, ay + 2);
+        ctx.restore();
+
+        ctx.save();
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        ctx.fillStyle = t.textPrimary;
+        ctx.font = '700 28px Inter, sans-serif';
+        ctx.fillText(activeItem.name, ax + 54, ay - 14);
+        ctx.fillStyle = t.textSecondary;
+        ctx.font = '500 22px Inter, sans-serif';
+        ctx.fillText(activeItem.menu, ax + 54, ay + 18, cardW - innerPad * 2 - 220);
+        if (styling.showDate) {
+          ctx.textAlign = 'right';
+          ctx.fillText(activeItem.date, padX + cardW - innerPad, ay);
+        }
+        ctx.restore();
+
+        var bottomY = styling.ratio === 'story' ? dim.h - 190 : (styling.ratio === 'feed' ? dim.h - 94 : dim.h - 62);
+        ctx.save();
+        ctx.fillStyle = t.textSecondary;
+        ctx.font = '600 26px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(styling.brand || '@sweetbite.bakery', dim.w / 2, bottomY);
+        ctx.restore();
+      }
+
+      function download(fmt) {
+        drawCard();
+        var mime = fmt === 'jpg' ? 'image/jpeg' : 'image/png';
+        var a = document.createElement('a');
+        a.href = el.canvas.toDataURL(mime, fmt === 'jpg' ? 0.94 : 1.0);
+        a.download = 'testimoni-' + styling.ratio + '.' + fmt;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        showToast('Kartu berhasil di-download (' + fmt.toUpperCase() + ')');
+      }
+
+      el.navHistory.addEventListener('click', function() { switchTab('history'); });
+      el.navStudio.addEventListener('click', function() { switchTab('studio'); });
+      el.btnBackHistory.addEventListener('click', function() { switchTab('history'); });
+
+      el.btnToggleImport.addEventListener('click', function() { el.importPanel.classList.toggle('hidden'); });
+      el.btnCancelImport.addEventListener('click', function() { el.importPanel.classList.add('hidden'); });
+      el.btnDoImport.addEventListener('click', function() {
+        var raw = el.inputImportRows.value.trim();
+        if (!raw) return;
+        var rows = raw.split('\n').filter(Boolean);
+        var added = 0;
+        rows.forEach(function(r, idx) {
+          var cols = r.split('\t');
+          if (cols.length >= 6) {
+            items.unshift({
+              id: 'imp-' + Date.now() + '-' + idx,
+              date: cols[0].trim(),
+              name: cols[1].trim() || 'Anonim',
+              menu: cols[2].trim() || 'Dessert',
+              rating: Math.min(5, Math.max(1, Number(cols[3]) || 5)),
+              tag: cols[4].trim(),
+              message: cols[5].trim(),
+              theme: 'vanilla'
+            });
+            added++;
+          }
+        });
+        if (added > 0) {
+          el.inputImportRows.value = '';
+          el.importPanel.classList.add('hidden');
+          renderHistory();
+          showToast(added + ' testimoni berhasil dimuat');
+        } else {
+          showToast('Format belum sesuai (6 kolom dipisah Tab)');
+        }
+      });
+
+      el.inputBrand.addEventListener('input', function() { styling.brand = el.inputBrand.value; drawCard(); });
+      el.inputSubtitle.addEventListener('input', function() { styling.subtitle = el.inputSubtitle.value; drawCard(); });
+      el.toggleDate.addEventListener('change', function() { styling.showDate = el.toggleDate.checked; drawCard(); });
+      el.toggleStarsOnCard.addEventListener('change', function() { styling.showStars = el.toggleStarsOnCard.checked; drawCard(); });
+      el.toggleQuoteMark.addEventListener('change', function() { styling.showQuote = el.toggleQuoteMark.checked; drawCard(); });
+
+      el.studioPhotoInput.addEventListener('change', function(e) {
+        var f = e.target.files && e.target.files[0];
+        if (!f || !f.type.startsWith('image/')) return;
+        var reader = new FileReader();
+        reader.onload = function(ev) {
+          var img = new Image();
+          img.onload = function() {
+            styling.photoImg = img;
+            el.studioPhotoLabel.textContent = f.name;
+            el.btnStudioRemovePhoto.classList.remove('hidden');
+            drawCard();
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(f);
+      });
+      el.btnStudioRemovePhoto.addEventListener('click', function() {
+        styling.photoImg = null;
+        el.studioPhotoInput.value = '';
+        el.studioPhotoLabel.textContent = 'Pilih foto produk dari galeri';
+        el.btnStudioRemovePhoto.classList.add('hidden');
+        drawCard();
+      });
+
+      document.querySelectorAll('#themeContainer .theme-btn').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          styling.theme = btn.getAttribute('data-theme');
+          updateThemeUI();
+          drawCard();
+        });
+      });
+
+      document.querySelectorAll('.ratio-btn').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          styling.ratio = btn.getAttribute('data-ratio');
+          updateRatioUI();
+          drawCard();
+        });
+      });
+
+      el.btnDownloadPng.addEventListener('click', function() { download('png'); });
+      el.btnDownloadJpg.addEventListener('click', function() { download('jpg'); });
+
+      if (window.lucide) window.lucide.createIcons();
+      renderHistory();
+      updateThemeUI();
+      updateRatioUI();
+    })();
+  </script>
+</body>
+</html>
