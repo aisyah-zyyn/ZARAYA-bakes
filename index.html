@@ -116,12 +116,12 @@
         <div>
           <label class="block text-xs font-semibold text-[#9B582D] mb-1.5">Kesan Paling Terasa (Opsional)</label>
           <div class="flex flex-wrap gap-1.5" id="tagContainer">
-            <button type="button" data-tag="Manis Pas" class="tag-pill px-3 py-1.5 rounded-full text-xs font-medium bbg-[#7E1B0A] text-white transition">Manis Pas</button>
-            <button type="button" data-tag="Lumer di Mulut" class="tag-pill px-3 py-1.5 rounded-full text-xs font-medium bg-rose-50 text-[#9B582D] hover:bg-[#ffdbb5]/70 transition">Soft & Chewy</button>
-            <button type="button" data-tag="Lembut Banget" class="tag-pill px-3 py-1.5 rounded-full text-xs font-medium bg-rose-50 text-[#9B582D] hover:bg-[#ffdbb5]/70 transition">Crunchy</button>
-            <button type="button" data-tag="Wajib Repeat!" class="tag-pill px-3 py-1.5 rounded-full text-xs font-medium bg-rose-50 text-[#9B582D] hover:bg-[#ffdbb5]/70 transition">Wajib Repeat!</button>
-            <button type="button" data-tag="Tampilan Cantik" class="tag-pill px-3 py-1.5 rounded-full text-xs font-medium bg-rose-50 text-[#9B582D] hover:bg-[#ffdbb5]/70 transition">Tampilan Cantik</button>
-            <button type="button" data-tag="" class="tag-pill px-3 py-1.5 rounded-full text-xs font-medium bg-rose-50 text-[#9B582D] hover:bg-[#ffdbb5]/70 transition">Tanpa Tag</button>
+            <button type="button" data-tag="Manis Pas" class="tag-pill px-3 py-1.5 rounded-full text-xs font-medium bg-[#7E1B0A] text-white transition">Manis Pas</button>
+            <button type="button" data-tag="Lumer di Mulut" class="tag-pill px-3 py-1.5 rounded-full text-xs font-medium bg-[#ffdbb5]/40 text-[#9B582D] hover:bg-[#ffdbb5]/70 transition">Soft & Chewy</button>
+            <button type="button" data-tag="Lembut Banget" class="tag-pill px-3 py-1.5 rounded-full text-xs font-medium bg-[#ffdbb5]/40 text-[#9B582D] hover:bg-[#ffdbb5]/70 transition">Crunchy</button>
+            <button type="button" data-tag="Wajib Repeat!" class="tag-pill px-3 py-1.5 rounded-full text-xs font-medium bg-[#ffdbb5]/40 text-[#9B582D] hover:bg-[#ffdbb5]/70 transition">Wajib Repeat!</button>
+            <button type="button" data-tag="Tampilan Cantik" class="tag-pill px-3 py-1.5 rounded-full text-xs font-medium bg-[#ffdbb5]/40 text-[#9B582D] hover:bg-[#ffdbb5]/70 transition">Tampilan Cantik</button>
+            <button type="button" data-tag="" class="tag-pill px-3 py-1.5 rounded-full text-xs font-medium bg-[#ffdbb5]/40 text-[#9B582D] hover:bg-[#ffdbb5]/70 transition">Tanpa Tag</button>
           </div>
         </div>
 
@@ -226,11 +226,11 @@
       function updateTags() {
         document.querySelectorAll('#tagContainer .tag-pill').forEach(function(btn) {
           if (btn.getAttribute('data-tag') === selectedTag) {
-            btn.classList.add('bbg-[#7E1B0A]', 'text-white');
-            btn.classList.remove('bg-rose-50', 'text-[#9B582D]');
+            btn.classList.add('bg-[#7E1B0A]', 'text-white');
+            btn.classList.remove('bg-[#ffdbb5]/40', 'text-[#9B582D]');
           } else {
-            btn.classList.remove('bbg-[#7E1B0A]', 'text-white');
-            btn.classList.add('bg-rose-50', 'text-[#9B582D]');
+            btn.classList.remove('bg-[#7E1B0A]', 'text-white');
+            btn.classList.add('bg-[#ffdbb5]/40', 'text-[#9B582D]');
           }
         });
       }
