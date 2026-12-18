@@ -32,36 +32,36 @@
     }
   </style>
 </head>
-<body class="text-[#361b24] min-h-screen flex flex-col">
+<body class="text-[#540804] min-h-screen flex flex-col">
 
   <!-- Simple Brand Header (No Admin Button) -->
-  <header class="sticky top-0 z-20 bg-white/80 backdrop-blur-md border-b border-rose-100">
+  <header class="sticky top-0 z-20 bg-white/80 backdrop-blur-md border-b border-[#d59870]/40">
     <div class="max-w-xl mx-auto px-4 h-16 flex items-center justify-center gap-2.5">
       <img src="ZARAYAlogo.png" alt="Logo Toko" class="w-9 h-9 rounded-xl object-cover shadow-sm shrink-0">
       <div class="min-w-0">
         <h1 class="text-sm sm:text-base font-bold tracking-tight truncate">@zaraya.bakes</h1>
-        <p class="text-[11px] text-rose-500/80 truncate">Bagikan cerita manismu bersama kami!</p>
+        <p class="text-[11px] text-[#7E1B0A]/80 truncate">Bagikan cerita manismu bersama kami!</p>
       </div>
     </div>
   </header>
 
   <!-- Customer Feedback Form -->
   <main class="flex-1 max-w-xl w-full mx-auto px-4 py-7 sm:py-10">
-    <div id="customerFormCard" class="bg-white/95 rounded-3xl border border-rose-100 shadow-[0_20px_50px_-20px_rgba(150,70,95,0.18)] p-6 sm:p-8">
+    <div id="customerFormCard" class="bg-white/95 rounded-3xl border border-[#d59870]/40 shadow-[0_20px_50px_-20px_rgba(150,70,95,0.18)] p-6 sm:p-8">
       <div class="text-center mb-6">
-        <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest text-rose-600 bg-rose-50 px-3 py-1 rounded-full mb-3">
+        <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest text-[#7E1B0A] bg-rose-50 px-3 py-1 rounded-full mb-3">
           <i data-lucide="heart" class="w-3 h-3 fill-rose-400"></i>
           Sweet Feedback
         </span>
-        <h2 class="font-display text-2xl sm:text-3xl font-bold text-[#3b1c26]">Gimana rasa dessert kami?</h2>
-        <p class="text-xs sm:text-sm text-[#7e5461] mt-1.5">Ulasan jujurmu sangat berarti agar kami bisa terus bikin sajian manis yang makin bikin nagih.</p>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-[#540804]">Gimana rasa dessert kami?</h2>
+        <p class="text-xs sm:text-sm text-[#9B582D] mt-1.5">Ulasan jujurmu sangat berarti agar kami bisa terus bikin sajian manis yang makin bikin nagih.</p>
       </div>
 
       <form id="feedbackForm" class="space-y-4">
         <!-- Rating Stars (Clean, no text label beside it) -->
         <div>
-          <label class="block text-xs font-semibold text-[#5a2f3d] mb-2">Rating Rasa &amp; Tampilan</label>
-          <div class="flex items-center justify-center bg-[#fff8fa] border border-rose-100 rounded-2xl px-4 py-3">
+          <label class="block text-xs font-semibold text-[#9B582D] mb-2">Rating Rasa &amp; Tampilan</label>
+          <div class="flex items-center justify-center bg-[#fff4e8] border border-[#d59870]/40 rounded-2xl px-4 py-3">
             <div class="flex items-center gap-2" id="starContainer" role="radiogroup" aria-label="Pilih rating bintang">
               <button type="button" data-star="1" class="star-btn text-amber-400 p-1" aria-label="1 bintang"><i data-lucide="star" class="w-7 h-7 fill-current"></i></button>
               <button type="button" data-star="2" class="star-btn text-amber-400 p-1" aria-label="2 bintang"><i data-lucide="star" class="w-7 h-7 fill-current"></i></button>
@@ -74,78 +74,90 @@
 
         <!-- Dropdown Menu Dessert -->
         <div>
-          <label for="selectMenu" class="block text-xs font-semibold text-[#5a2f3d] mb-1.5">Menu Dessert yang Dipesan</label>
+          <label for="selectMenu" class="block text-xs font-semibold text-[#9B582D] mb-1.5">Menu Dessert yang Dipesan</label>
           <div class="relative">
-            <select id="selectMenu" class="w-full appearance-none px-4 py-3 pr-10 text-sm bg-[#fff8fa] border border-rose-100 rounded-2xl focus:outline-none focus:ring-2 focus:ring-rose-300 focus:bg-white transition text-[#3b1c26] font-medium">
+            <select id="selectMenu" class="w-full appearance-none px-4 py-3 pr-10 text-sm bg-[#fff4e8] border border-[#d59870]/40 rounded-2xl focus:outline-none focus:ring-2 focus:ring-[#d59870] focus:bg-white transition text-[#540804] font-medium">
               <option value="Peanut Butter Brownies">Peanut Butter Brownies</option>
               <option value="Double Choco Brownies">Double Choco Brownies</option>
               <option value="Classic Choco Delight Brownies">Classic Choco Delight Brownies</option>
               <option value="Matcha Brownies">Matcha Brownies</option>
               <option value="__other__">Lainnya (Tulis Manual)</option>
             </select>
-            <i data-lucide="chevron-down" class="w-4 h-4 text-rose-400 pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2"></i>
+            <i data-lucide="chevron-down" class="w-4 h-4 text-[#7E1B0A] pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2"></i>
           </div>
           <input id="inputCustomMenu" type="text" maxlength="40" placeholder="Tulis nama dessert yang dipesan..."
-            class="hidden mt-2 w-full px-4 py-2.5 text-sm bg-white border border-rose-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-rose-300 transition">
+            class="hidden mt-2 w-full px-4 py-2.5 text-sm bg-white border border-[#d59870]/60 rounded-2xl focus:outline-none focus:ring-2 focus:ring-[#d59870] transition">
         </div>
 
         <!-- Nama / Handle Instagram -->
         <div>
           <div class="flex items-center justify-between mb-1.5">
-            <label for="inputName" class="text-xs font-semibold text-[#5a2f3d]">Nama / @Instagram</label>
-            <label class="inline-flex items-center gap-1.5 text-[11px] text-[#7e5461] cursor-pointer select-none">
-              <input id="toggleAnon" type="checkbox" class="rounded border-rose-300 text-rose-500 focus:ring-rose-400">
+            <label for="inputName" class="text-xs font-semibold text-[#9B582D]">Nama / @Instagram</label>
+            <label class="inline-flex items-center gap-1.5 text-[11px] text-[#9B582D] cursor-pointer select-none">
+              <input id="toggleAnon" type="checkbox" class="rounded border-[#d59870] text-[#7E1B0A] focus:ring-[#d59870]">
               <span>Kirim sebagai Anonim</span>
             </label>
           </div>
           <input id="inputName" type="text" maxlength="36" placeholder="mis. Nadia / @nadiaptr"
-            class="w-full px-4 py-3 text-sm bg-[#fff8fa] border border-rose-100 rounded-2xl focus:outline-none focus:ring-2 focus:ring-rose-300 focus:bg-white transition">
+            class="w-full px-4 py-3 text-sm bg-[#fff4e8] border border-[#d59870]/40 rounded-2xl focus:outline-none focus:ring-2 focus:ring-[#d59870] focus:bg-white transition">
         </div>
 
         <!-- Pesan / Testimoni -->
         <div>
           <div class="flex items-center justify-between mb-1.5">
-            <label for="inputMessage" class="text-xs font-semibold text-[#5a2f3d]">Ceritakan Ulasanmu</label>
-            <span id="charCount" class="text-[11px] text-rose-400">0 / 300</span>
+            <label for="inputMessage" class="text-xs font-semibold text-[#9B582D]">Ceritakan Ulasanmu</label>
+            <span id="charCount" class="text-[11px] text-[#7E1B0A]">0 / 300</span>
           </div>
           <textarea id="inputMessage" rows="4" maxlength="300" placeholder="Manisnya pas? Teksturnya lembut? Cocok buat hampers atau ngemil sore? Tulis di sini ya..."
-            class="w-full px-4 py-3 text-sm bg-[#fff8fa] border border-rose-100 rounded-2xl focus:outline-none focus:ring-2 focus:ring-rose-300 focus:bg-white transition resize-none leading-relaxed"></textarea>
+            class="w-full px-4 py-3 text-sm bg-[#fff4e8] border border-[#d59870]/40 rounded-2xl focus:outline-none focus:ring-2 focus:ring-[#d59870] focus:bg-white transition resize-none leading-relaxed"></textarea>
         </div>
 
         <!-- Highlight Tag Chips -->
         <div>
-          <label class="block text-xs font-semibold text-[#5a2f3d] mb-1.5">Kesan Paling Terasa (Opsional)</label>
+          <label class="block text-xs font-semibold text-[#9B582D] mb-1.5">Kesan Paling Terasa (Opsional)</label>
           <div class="flex flex-wrap gap-1.5" id="tagContainer">
-            <button type="button" data-tag="Manis Pas" class="tag-pill px-3 py-1.5 rounded-full text-xs font-medium bg-rose-500 text-white transition">Manis Pas</button>
-            <button type="button" data-tag="Lumer di Mulut" class="tag-pill px-3 py-1.5 rounded-full text-xs font-medium bg-rose-50 text-[#6e3b4a] hover:bg-rose-100 transition">Soft & Chewy</button>
-            <button type="button" data-tag="Lembut Banget" class="tag-pill px-3 py-1.5 rounded-full text-xs font-medium bg-rose-50 text-[#6e3b4a] hover:bg-rose-100 transition">Crunchy</button>
-            <button type="button" data-tag="Wajib Repeat!" class="tag-pill px-3 py-1.5 rounded-full text-xs font-medium bg-rose-50 text-[#6e3b4a] hover:bg-rose-100 transition">Wajib Repeat!</button>
-            <button type="button" data-tag="Tampilan Cantik" class="tag-pill px-3 py-1.5 rounded-full text-xs font-medium bg-rose-50 text-[#6e3b4a] hover:bg-rose-100 transition">Tampilan Cantik</button>
-            <button type="button" data-tag="" class="tag-pill px-3 py-1.5 rounded-full text-xs font-medium bg-rose-50 text-[#6e3b4a] hover:bg-rose-100 transition">Tanpa Tag</button>
+            <button type="button" data-tag="Manis Pas" class="tag-pill px-3 py-1.5 rounded-full text-xs font-medium bbg-[#7E1B0A] text-white transition">Manis Pas</button>
+            <button type="button" data-tag="Lumer di Mulut" class="tag-pill px-3 py-1.5 rounded-full text-xs font-medium bg-rose-50 text-[#9B582D] hover:bg-[#ffdbb5]/70 transition">Soft & Chewy</button>
+            <button type="button" data-tag="Lembut Banget" class="tag-pill px-3 py-1.5 rounded-full text-xs font-medium bg-rose-50 text-[#9B582D] hover:bg-[#ffdbb5]/70 transition">Crunchy</button>
+            <button type="button" data-tag="Wajib Repeat!" class="tag-pill px-3 py-1.5 rounded-full text-xs font-medium bg-rose-50 text-[#9B582D] hover:bg-[#ffdbb5]/70 transition">Wajib Repeat!</button>
+            <button type="button" data-tag="Tampilan Cantik" class="tag-pill px-3 py-1.5 rounded-full text-xs font-medium bg-rose-50 text-[#9B582D] hover:bg-[#ffdbb5]/70 transition">Tampilan Cantik</button>
+            <button type="button" data-tag="" class="tag-pill px-3 py-1.5 rounded-full text-xs font-medium bg-rose-50 text-[#9B582D] hover:bg-[#ffdbb5]/70 transition">Tanpa Tag</button>
+          </div>
+        </div>
+
+        <!-- Theme Card -->
+        <div>
+          <label class="block text-xs font-semibold text-[#9B582D] mb-1.5">Pilih Tema Kartu</label>
+          <div class="flex flex-wrap gap-1.5" id="themePicker">
+            <button type="button" data-theme="vanilla" class="theme-pick px-3 py-1.5 rounded-full text-xs font-medium bg-[#7E1B0A] text-white transition">Vanilla Cream</button>
+            <button type="button" data-theme="strawberry" class="theme-pick px-3 py-1.5 rounded-full text-xs font-medium bg-[#ffdbb5]/40 text-[#9B582D] transition">Strawberry</button>
+            <button type="button" data-theme="chocolate" class="theme-pick px-3 py-1.5 rounded-full text-xs font-medium bg-[#ffdbb5]/40 text-[#9B582D] transition">Dark Choco</button>
+            <button type="button" data-theme="pistachio" class="theme-pick px-3 py-1.5 rounded-full text-xs font-medium bg-[#ffdbb5]/40 text-[#9B582D] transition">Pistachio</button>
+            <button type="button" data-theme="caramel" class="theme-pick px-3 py-1.5 rounded-full text-xs font-medium bg-[#ffdbb5]/40 text-[#9B582D] transition">Caramel</button>
           </div>
         </div>
 
         <!-- Submit -->
         <div class="pt-2">
           <button id="btnSubmit" type="submit"
-            class="w-full bg-gradient-to-r from-[#4a1f2d] to-[#6d2c41] hover:from-[#5c2839] hover:to-[#7e344c] text-white font-semibold text-sm py-3.5 px-5 rounded-2xl transition flex items-center justify-center gap-2 shadow-md">
+            class="w-full bg-gradient-to-r from-[#540804] to-[#7E1B0A] hover:from-[#5c2839] hover:to-[#7e344c] text-white font-semibold text-sm py-3.5 px-5 rounded-2xl transition flex items-center justify-center gap-2 shadow-md">
             <i data-lucide="send" class="w-4 h-4"></i>
             <span id="submitBtnText">Kirim Testimoni</span>
           </button>
         </div>
-        <p class="text-[11px] text-center text-[#946c78]">Dengan mengirim ulasan, kamu setuju testimonimu dapat ditampilkan di Instagram kami.</p>
+        <p class="text-[11px] text-center text-[#9B582D]">Dengan mengirim ulasan, kamu setuju testimonimu dapat ditampilkan di Instagram kami.</p>
       </form>
     </div>
 
     <!-- Thank You Card -->
-    <div id="customerThankYou" class="hidden bg-white/95 rounded-3xl border border-rose-100 shadow-[0_20px_50px_-20px_rgba(150,70,95,0.18)] p-8 sm:p-10 text-center space-y-4">
-      <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-rose-100 to-amber-100 text-rose-500 flex items-center justify-center mx-auto">
+    <div id="customerThankYou" class="hidden bg-white/95 rounded-3xl border border-[#d59870]/40 shadow-[0_20px_50px_-20px_rgba(150,70,95,0.18)] p-8 sm:p-10 text-center space-y-4">
+      <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-rose-100 to-amber-100 text-[#7E1B0A] flex items-center justify-center mx-auto">
         <i data-lucide="sparkles" class="w-8 h-8"></i>
       </div>
-      <h2 class="font-display text-2xl sm:text-3xl font-bold text-[#3b1c26]">Terima kasih banyak!</h2>
-      <p class="text-sm text-[#7e5461] max-w-sm mx-auto leading-relaxed">Testimoni manismu sudah kami terima. Semoga harimu semanis dessert dari <strong>@zaraya.bakes</strong>!</p>
+      <h2 class="font-display text-2xl sm:text-3xl font-bold text-[#540804]">Terima kasih banyak!</h2>
+      <p class="text-sm text-[#9B582D] max-w-sm mx-auto leading-relaxed">Testimoni manismu sudah kami terima. Semoga harimu semanis dessert dari <strong>@zaraya.bakes</strong>!</p>
       <div class="pt-2">
-        <button id="btnSendAnother" type="button" class="px-5 py-2.5 rounded-2xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-semibold text-xs sm:text-sm transition inline-flex items-center gap-1.5">
+        <button id="btnSendAnother" type="button" class="px-5 py-2.5 rounded-2xl bg-rose-50 hover:bg-[#ffdbb5]/70 text-[#7E1B0A] font-semibold text-xs sm:text-sm transition inline-flex items-center gap-1.5">
           <i data-lucide="plus" class="w-4 h-4"></i>
           Tulis Testimoni Lainnya
         </button>
@@ -154,8 +166,8 @@
   </main>
 
   <!-- Toast -->
-  <div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-[#3b1c26] text-white text-xs sm:text-sm font-medium shadow-lg flex items-center gap-2 whitespace-nowrap">
-    <i data-lucide="check-circle-2" class="w-4 h-4 text-rose-300 shrink-0"></i>
+  <div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-[#540804] text-white text-xs sm:text-sm font-medium shadow-lg flex items-center gap-2 whitespace-nowrap">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-[#7E1B0A] shrink-0"></i>
     <span id="toastText">Berhasil!</span>
   </div>
 
@@ -166,6 +178,7 @@
 
       var rating = 5;
       var selectedTag = 'Manis Pas';
+      var selectedTheme = 'vanilla';
 
       var el = {
         formCard: document.getElementById('customerFormCard'),
@@ -200,11 +213,11 @@
           var svg = btn.querySelector('svg');
           if (v <= rating) {
             btn.classList.add('text-amber-400');
-            btn.classList.remove('text-rose-100');
+            btn.classList.remove('text-[#f2dfd0]');
             if (svg) svg.classList.add('fill-current');
           } else {
             btn.classList.remove('text-amber-400');
-            btn.classList.add('text-rose-100');
+            btn.classList.add('text-[#f2dfd0]');
             if (svg) svg.classList.remove('fill-current');
           }
         });
@@ -213,11 +226,11 @@
       function updateTags() {
         document.querySelectorAll('#tagContainer .tag-pill').forEach(function(btn) {
           if (btn.getAttribute('data-tag') === selectedTag) {
-            btn.classList.add('bg-rose-500', 'text-white');
-            btn.classList.remove('bg-rose-50', 'text-[#6e3b4a]');
+            btn.classList.add('bbg-[#7E1B0A]', 'text-white');
+            btn.classList.remove('bg-rose-50', 'text-[#9B582D]');
           } else {
-            btn.classList.remove('bg-rose-500', 'text-white');
-            btn.classList.add('bg-rose-50', 'text-[#6e3b4a]');
+            btn.classList.remove('bbg-[#7E1B0A]', 'text-white');
+            btn.classList.add('bg-rose-50', 'text-[#9B582D]');
           }
         });
       }
@@ -233,6 +246,19 @@
         btn.addEventListener('click', function() {
           selectedTag = btn.getAttribute('data-tag');
           updateTags();
+        });
+      });
+
+      document.querySelectorAll('#themePicker .theme-pick').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          selectedTheme = btn.getAttribute('data-theme');
+          document.querySelectorAll('#themePicker .theme-pick').forEach(function(b) {
+            var active = b === btn;
+            b.classList.toggle('bg-[#7E1B0A]', active);
+            b.classList.toggle('text-white', active);
+            b.classList.toggle('bg-[#ffdbb5]/40', !active);
+            b.classList.toggle('text-[#9B582D]', !active);
+          });
         });
       });
 
@@ -271,7 +297,8 @@
           category: menu,
           rating: rating,
           tag: selectedTag,
-          message: msg
+          message: msg,
+          theme: selectedTheme
         };
 
         el.btnSubmit.disabled = true;
