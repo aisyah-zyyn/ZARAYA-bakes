@@ -210,16 +210,14 @@
       function updateStars() {
         document.querySelectorAll('#starContainer .star-btn').forEach(function(btn) {
           var v = Number(btn.getAttribute('data-star'));
-          var svg = btn.querySelector('svg');
-          if (v <= rating) {
-            btn.classList.add('text-amber-400');
-            btn.classList.remove('text-[#f2dfd0]');
-            if (svg) svg.classList.add('fill-current');
-          } else {
-            btn.classList.remove('text-amber-400');
-            btn.classList.add('text-[#f2dfd0]');
-            if (svg) svg.classList.remove('fill-current');
-          }
+          var full = rating >= v;
+          var half = !full && rating >= v - 0.5;
+          btn.style.position = 'relative';
+          btn.innerHTML =
+            '<span style="color:#f2dfd0;font-size:28px;line-height:1;">★</span>' +
+            (full || half
+              ? '<span style="position:absolute;left:4px;top:4px;color:#fbbf24;font-size:28px;line-height:1;overflow:hidden;width:' + (full ? '100%' : '50%') + ';">★</span>'
+              : '');
         });
       }
 
@@ -236,8 +234,11 @@
       }
 
       document.querySelectorAll('#starContainer .star-btn').forEach(function(btn) {
-        btn.addEventListener('click', function() {
-          rating = Number(btn.getAttribute('data-star'));
+        btn.addEventListener('click', function(e) {
+          var v = Number(btn.getAttribute('data-star'));
+          var rect = btn.getBoundingClientRect();
+          var isLeftHalf = (e.clientX - rect.left) < rect.width / 2;
+          rating = isLeftHalf ? v - 0.5 : v;
           updateStars();
         });
       });
