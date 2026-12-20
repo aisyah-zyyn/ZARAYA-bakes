@@ -212,12 +212,19 @@
           var v = Number(btn.getAttribute('data-star'));
           var full = rating >= v;
           var half = !full && rating >= v - 0.5;
-          btn.style.position = 'relative';
+          var gradId = 'starGrad-' + v;
+          var fillVal = full ? '#fbbf24' : (half ? 'url(#' + gradId + ')' : '#f2dfd0');
+          btn.style.position = '';
           btn.innerHTML =
-            '<span style="color:#f2dfd0;font-size:28px;line-height:1;">★</span>' +
-            (full || half
-              ? '<span style="position:absolute;left:4px;top:4px;color:#fbbf24;font-size:28px;line-height:1;overflow:hidden;width:' + (full ? '100%' : '50%') + ';">★</span>'
-              : '');
+            '<svg viewBox="0 0 24 24" class="w-7 h-7" xmlns="http://www.w3.org/2000/svg">' +
+            (half
+              ? '<defs><linearGradient id="' + gradId + '">' +
+                '<stop offset="50%" stop-color="#fbbf24"/>' +
+                '<stop offset="50%" stop-color="#f2dfd0"/>' +
+                '</linearGradient></defs>'
+              : '') +
+            '<path fill="' + fillVal + '" stroke="' + (full ? '#fbbf24' : '#e6ccb5') + '" stroke-width="0.6" stroke-linejoin="round" d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/>' +
+            '</svg>';
         });
       }
 
