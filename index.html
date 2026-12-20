@@ -257,18 +257,37 @@
         });
       });
 
+      var THEME_COLORS = {
+        vanilla:    { bg: '#C68B59', text: '#FFFFFF' },
+        strawberry: { bg: '#E14B7B', text: '#FFFFFF' },
+        chocolate:  { bg: '#2B1914', text: '#FFF5EB' },
+        pistachio:  { bg: '#5B845E', text: '#FFFFFF' },
+        caramel:    { bg: '#D97736', text: '#FFFFFF' }
+      };
+
+      function updateThemePickerUI() {
+        document.querySelectorAll('#themePicker .theme-pick').forEach(function(b) {
+          var key = b.getAttribute('data-theme');
+          var active = key === selectedTheme;
+          b.classList.remove('bg-[#7E1B0A]', 'text-white', 'bg-[#ffdbb5]/40', 'text-[#9B582D]');
+          if (active && THEME_COLORS[key]) {
+            b.style.backgroundColor = THEME_COLORS[key].bg;
+            b.style.color = THEME_COLORS[key].text;
+          } else {
+            b.style.backgroundColor = 'rgba(255, 219, 181, 0.4)';
+            b.style.color = '#9B582D';
+          }
+        });
+      }
+
       document.querySelectorAll('#themePicker .theme-pick').forEach(function(btn) {
         btn.addEventListener('click', function() {
           selectedTheme = btn.getAttribute('data-theme');
-          document.querySelectorAll('#themePicker .theme-pick').forEach(function(b) {
-            var active = b === btn;
-            b.classList.toggle('bg-[#7E1B0A]', active);
-            b.classList.toggle('text-white', active);
-            b.classList.toggle('bg-[#ffdbb5]/40', !active);
-            b.classList.toggle('text-[#9B582D]', !active);
-          });
+          updateThemePickerUI();
         });
       });
+
+      updateThemePickerUI();
 
       el.selectMenu.addEventListener('change', function() {
         if (el.selectMenu.value === '__other__') {
